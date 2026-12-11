@@ -1,0 +1,13 @@
+{
+  "name": "standup-board",
+  "version": "1.0.0",
+  "description": "Hands-on project from the Hard Skills Workshops: a team standup board with a dependency-free Node API.",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
