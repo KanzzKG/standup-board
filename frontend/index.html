@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standup Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow" id="connection" data-state="pending">connecting&hellip;</p>
+    <h1>Standup Board</h1>
+    <p class="sub">What the team is working on today, and what is in the way.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="summary" id="summary" aria-label="Summary"></section>
+
+  <section class="panel">
+    <h2>Add an update</h2>
+    <form id="item-form" autocomplete="off">
+      <div class="grid">
+        <label>
+          <span>Who</span>
+          <input type="text" id="owner" maxlength="40" placeholder="Aidai" required>
+        </label>
+        <label>
+          <span>State</span>
+          <select id="state">
+            <option value="today">working on today</option>
+            <option value="blocked">blocked</option>
+            <option value="done">finished</option>
+          </select>
+        </label>
+      </div>
+      <label>
+        <span>Update</span>
+        <input type="text" id="text" maxlength="140" placeholder="Finishing the login screen, review needed" required>
+      </label>
+      <label class="blocker-row">
+        <span>Blocked by</span>
+        <input type="text" id="blocker" maxlength="80" placeholder="waiting for the design hand-off (optional)">
+      </label>
+      <button type="submit">Post update</button>
+      <p class="note" id="note" role="status"></p>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Today</h2>
+      <div class="filters" id="filters" role="group" aria-label="Filter by person"></div>
+    </div>
+    <ul class="items" id="items"></ul>
+    <p class="empty" id="empty" hidden>No updates match this filter.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Updates live in this browser until the API in <code>backend/server.js</code> is running.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
