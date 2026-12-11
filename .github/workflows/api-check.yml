@@ -1,0 +1,52 @@
+name: API check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Start the API
+        run: |
+          cp backend/data.sample.json backend/data.json
+          node backend/server.js &
+          for i in $(seq 1 20); do
+            curl -sf http://localhost:3000/api/health >/dev/null && break
+            sleep 0.5
+          done
+
+      - name: GET /api/health
+        run: curl -s http://localhost:3000/api/health; echo
+
+      - name: GET /api/summary
+        run: curl -s http://localhost:3000/api/summary; echo
+
+      - name: POST /api/items
+        run: |
+          curl -s -X POST http://localhost:3000/api/items \
+            -H 'Content-Type: application/json' \
+            -d '{"owner":"Nurai","text":"Drafted the sprint plan","state":"today"}'
+          echo
+
+      - name: GET /api/items?state=blocked
+        run: curl -s "http://localhost:3000/api/items?state=blocked"; echo
+
+      - name: A blocked update without a reason is rejected
+        run: |
+          code=$(curl -s -o /tmp/body -w '%{http_code}' -X POST http://localhost:3000/api/items \
+            -H 'Content-Type: application/json' -d '{"owner":"X","text":"y","state":"blocked"}')
+          echo "status $code"
+          cat /tmp/body; echo
+          test "$code" = "400"
+
+      - name: The frontend is served by the same service
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/)
+          echo "GET / -> $code"
+          test "$code" = "200"
