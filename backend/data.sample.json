@@ -1,0 +1,18 @@
+[
+  {
+    "id": "sample-1",
+    "postedAt": "2026-12-11T08:40:00.000Z",
+    "owner": "Aidai",
+    "state": "today",
+    "text": "Finishing the login screen, review needed before lunch",
+    "blocker": ""
+  },
+  {
+    "id": "sample-2",
+    "postedAt": "2026-12-11T08:42:00.000Z",
+    "owner": "Timur",
+    "state": "blocked",
+    "text": "Cannot deploy the staging build",
+    "blocker": "waiting for the API key from the client"
+  }
+]
